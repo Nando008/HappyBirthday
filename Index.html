@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Feliz cumpleaños, Michi! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS.css">
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="stars" aria-hidden="true"></div>
+  <div id="balloons" aria-hidden="true"></div>
+
+  <main>
+    <header class="hero">
+      <button class="michi" id="michi" aria-label="Acariciar a Michi">
+        <span class="ear l"></span><span class="ear r"></span>
+        <span class="face">
+          <span class="eye l"></span><span class="eye r"></span>
+          <span class="nose"></span>
+          <span class="mouth"></span>
+          <span class="cheek l"></span><span class="cheek r"></span>
+        </span>
+        <span class="hat">🎉</span>
+      </button>
+      <p class="script">¡Hoy es el día de…</p>
+      <h1 id="titulo" aria-label="Feliz cumpleaños Michi">
+        <span class="linea">Feliz cumpleaños</span>
+        <span class="linea nombre">Michi</span>
+      </h1>
+      <p class="sub">Michell, hoy el universo entero se pone su mejor gorrito para celebrarte. 💖</p>
+    </header>
+
+    <section class="panel botones" aria-label="Sorpresas">
+      <h2>Toca para sorprender</h2>
+      <div class="fila">
+        <button class="btn rosa" id="btnFuegos">🎆</button>
+        <button class="btn limon" id="btnConfeti">🎊</button>
+        <button class="btn menta" id="btnMensaje">💌</button>
+        <button class="btn lila" id="btnDeseo">🌠</button>
+      </div>
+      <p class="hint">Tip: toca los globos o cualquier parte del cielo 🎈</p>
+    </section>
+
+    <section class="panel pastel" aria-label="Pastel">
+      <h2>Sopla las velitas</h2>
+      <div class="cake" id="cake">
+        <div class="candles">
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+        </div>
+        <div class="layer top"></div>
+        <div class="layer mid"></div>
+        <div class="layer base"></div>
+        <div class="plate"></div>
+      </div>
+      <button class="btn rosa" id="btnSoplar">💨 Soplar velitas</button>
+      <p class="estado" id="estadoVelas" aria-live="polite"></p>
+    </section>
+
+    <section class="panel edad" aria-label="Calculadora de edad">
+      <h2>Calculadora de edad</h2>
+      <form id="formEdad" novalidate>
+        <label for="edad">Escribe la edad que cumple</label>
+        <div class="campo">
+          <input type="number" id="edad" min="1" max="120" inputmode="numeric" placeholder="Ej: 20" required>
+          <button type="submit" class="btn limon">Enviar</button>
+        </div>
+      </form>
+      <p class="resultado" id="resultado" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      <p class="script">Con todo mi cariño, para ti, Michi 🐾</p>
+    </footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="JS.js"></script>
+</body>
+</html>
