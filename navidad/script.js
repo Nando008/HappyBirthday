@@ -15,7 +15,7 @@
      CONFIGURACIÓN
   ---------------------------------------------------------- */
   const MESSAGE = '¡Que tengamos una Navidad muy bonita y amorosa!';
-  const COMMAND = 'git push origin natal';
+  const COMMAND = '';
 
   const ROWS = 34;            // líneas de código del árbol
   const TRUNK = 4;            // líneas del tronco
