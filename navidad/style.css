@@ -1,0 +1,377 @@
+/* ============================================================
+   git push origin natal — estilos
+   ============================================================ */
+
+:root {
+  --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+
+  --fs: 14px;      /* tamaño base del árbol (lo calcula el JS) */
+  --pfs: 14px;     /* tamaño base de la avioneta (lo calcula el JS) */
+  --maxch: 60;
+  --rows: 34;
+  --lh: 1.2;
+
+  --green: #72ff5e;
+  --teal:  #34e6c3;
+  --cyan:  #4fd8ff;
+  --amber: #ffc83a;
+  --gold:  #ffe08a;
+  --ink:   #020912;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--mono);
+  color: #b8ffd0;
+  background: var(--ink);
+}
+
+body {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 30%, rgba(30, 110, 130, .38) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(20, 120, 90, .22) 0%, transparent 70%),
+    linear-gradient(180deg, #06182a 0%, #04101e 55%, #020912 100%);
+}
+
+/* viñeta */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55) 100%);
+}
+
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- Escena ---------- */
+
+#scene {
+  position: relative;
+  z-index: 2;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Estrella ---------- */
+
+.star {
+  --boost: 0;
+  position: relative;
+  flex: none;
+  width: calc(var(--fs) * 20);
+  height: calc(var(--fs) * 20);
+  margin-bottom: calc(var(--fs) * -9);
+  transform: scale(calc(1 + var(--boost) * .3));
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--fs) * 36);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 205, 100, .30) 0%, rgba(255, 170, 60, .09) 32%, transparent 62%);
+  pointer-events: none;
+}
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--fs) * 4.8);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #fff6c8 20%, #ffd45a 42%, rgba(255, 170, 30, .35) 62%, transparent 72%);
+  filter: drop-shadow(0 0 calc(var(--fs) * 1.4) #ffb92e);
+  transform: translate(-50%, -50%);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+.rays { position: absolute; inset: 0; }
+.rays.a { animation: shimmer 2.4s ease-in-out infinite; }
+.rays.b { animation: spin 30s linear infinite; }
+.rays.b .ray { width: 62%; }
+
+.ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: calc(var(--fs) * .22);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 90, .9));
+  background: linear-gradient(90deg, transparent 0, rgba(255, 214, 110, 0) 4%, rgba(255, 245, 200, 1) 50%, rgba(255, 214, 110, 0) 96%, transparent 100%);
+  transform: translate(-50%, -50%) rotate(var(--a));
+}
+.ray.long { width: 100%; }
+
+/* estrella hecha de 0 y 1 */
+.star-code {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: calc(var(--fs) * 9);
+  height: calc(var(--fs) * 9);
+  transform: translate(-50%, -50%);
+  font-size: calc(var(--fs) * .6);
+  line-height: 1;
+  text-align: center;
+  white-space: pre;
+  overflow: hidden;
+  color: #ffe9a0;
+  opacity: .8;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: calc(var(--fs) * .8);
+  color: var(--gold);
+  text-shadow: 0 0 6px #ffb92e;
+  pointer-events: none;
+  animation: spark 1.7s ease-out forwards;
+}
+
+/* ---------- Árbol ---------- */
+
+.tree-wrap {
+  position: relative;
+  flex: none;
+  width: calc(var(--maxch) * 1ch);
+  height: calc(var(--rows) * var(--lh) * 1em);
+  font-size: var(--fs);
+}
+
+/* resplandor detrás del árbol y luz en el suelo */
+.tree-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -4% -16% -6%;
+  background: radial-gradient(ellipse 50% 56% at 50% 55%, rgba(52, 230, 195, .17), rgba(114, 255, 94, .05) 55%, transparent 76%);
+  pointer-events: none;
+}
+.tree-wrap::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2.2em;
+  width: 70%;
+  height: 4em;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(114, 255, 94, .28), transparent 68%);
+  pointer-events: none;
+}
+
+.tree {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.row {
+  height: calc(var(--lh) * 1em);
+  line-height: var(--lh);
+  white-space: pre;
+  overflow: hidden;
+  font-weight: 500;
+  text-shadow: 0 0 .55em currentColor;
+  will-change: transform, opacity;
+}
+.row.skirt { font-weight: 700; }
+
+.row .d { opacity: .5; }
+.row .a { color: var(--amber); }
+.row .c { color: var(--cyan); }
+
+/* ---------- Adornos { } </> ( ) [ ] ---------- */
+
+.orns { position: absolute; inset: 0; }
+
+.orn {
+  position: absolute;
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1;
+  white-space: pre;
+  transform: translate(-50%, -50%);
+  text-shadow: 0 0 .3em currentColor, 0 0 .8em currentColor;
+  animation: orn var(--d, 3s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+
+/* "plato" oscuro para que cada adorno se lea limpio sobre el código */
+.orn::before {
+  content: '';
+  position: absolute;
+  inset: -.1em -.35em;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(2, 12, 22, .78) 35%, transparent);
+  z-index: -1;
+}
+
+.o-y { color: var(--amber); }
+.o-g { color: var(--green); }
+.o-c { color: var(--cyan); }
+
+/* ---------- Terminal ---------- */
+
+.prompt {
+  flex: none;
+  margin-top: calc(var(--fs) * 1.5);
+  font-size: calc(var(--fs) * 2.1);
+  letter-spacing: .04em;
+  white-space: nowrap;
+  color: #c4ffdc;
+  text-shadow: 0 0 10px rgba(120, 255, 170, .75), 0 0 26px rgba(80, 230, 160, .35);
+}
+
+.chev { color: #58d97a; margin-right: .5em; }
+
+.cursor {
+  display: inline-block;
+  width: .6em;
+  height: 1.1em;
+  margin-left: .12em;
+  vertical-align: -.15em;
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- Avioneta + mensaje ---------- */
+
+.flyer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate3d(-300vw, 0, 0);
+  will-change: transform;
+  filter: drop-shadow(0 0 8px rgba(114, 255, 94, .35));
+}
+
+/* de derecha a izquierda: la avioneta va adelante (izquierda) y el banner detrás */
+.flyer.rtl { flex-direction: row-reverse; }
+
+.plane {
+  flex: none;
+  width: calc(var(--pfs) * 16);
+  height: auto;
+  overflow: visible;
+}
+.flyer.rtl .plane { transform: scaleX(-1); }
+
+.plane .body   { fill: #07262d; stroke: var(--green); stroke-width: 2.2; stroke-linejoin: round; }
+.plane .wing   { fill: rgba(114, 255, 94, .16); stroke: var(--green); stroke-width: 2.2; stroke-linejoin: round; }
+.plane .glass  { fill: rgba(79, 216, 255, .28); stroke: var(--cyan); stroke-width: 2; stroke-linejoin: round; }
+.plane .line   { fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; }
+.plane .spinner{ fill: var(--amber); }
+
+.plane .txt {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--green);
+}
+/* el texto del fuselaje se mantiene legible al voltear la avioneta */
+.flyer.rtl .plane .txt-wrap {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleX(-1);
+}
+
+.plane .prop {
+  fill: rgba(255, 212, 90, .8);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: propeller .09s linear infinite alternate;
+}
+
+.rope {
+  width: calc(var(--pfs) * 3);
+  border-top: 2px dashed rgba(114, 255, 94, .85);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding: .5em 1em .6em 1.7em;
+  font-size: max(11px, calc(var(--pfs) * 1.65));
+  font-weight: 700;
+  color: #ffe7b0;
+  background:
+    linear-gradient(90deg, var(--green), var(--teal)) top / 100% 2px no-repeat,
+    linear-gradient(90deg, var(--teal), var(--green)) bottom / 100% 2px no-repeat,
+    linear-gradient(90deg, rgba(5, 30, 40, .95), rgba(8, 48, 60, .95));
+  /* cinta con cola de golondrina del lado que arrastra */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, .9em 50%);
+  text-shadow: 0 0 8px rgba(255, 214, 120, .5);
+}
+.flyer.rtl .banner {
+  padding: .5em 1.7em .6em 1em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - .9em) 50%, 100% 100%, 0 100%);
+}
+
+.banner .br { color: var(--green); text-shadow: 0 0 10px var(--green); }
+.msg .ltr   { display: inline-block; white-space: pre; }
+.msg .heart { color: #ff6fa8 !important; text-shadow: 0 0 10px #ff6fa8; }
+
+/* letras de código que caen de la avioneta */
+.puff {
+  position: fixed;
+  z-index: 5;
+  font-family: var(--mono);
+  font-size: calc(var(--pfs) * .9);
+  color: var(--green);
+  text-shadow: 0 0 6px currentColor;
+  pointer-events: none;
+  animation: drop 1.5s ease-in forwards;
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-50%, -50%) scale(1.18); }
+}
+@keyframes shimmer { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes blink   { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes propeller {
+  from { transform: scaleY(1);   opacity: .9; }
+  to   { transform: scaleY(.28); opacity: .45; }
+}
+@keyframes orn {
+  0%   { opacity: .5; transform: translate(-50%, -50%) scale(.94); }
+  100% { opacity: 1;  transform: translate(-50%, -50%) translateY(-2px) scale(1.08); }
+}
+@keyframes spark {
+  from { opacity: 1; transform: translate(-50%, -50%); }
+  to   { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))); }
+}
+@keyframes drop {
+  from { opacity: .9; transform: translateY(0); }
+  to   { opacity: 0;  transform: translateY(70px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rays.b, .orn, .core, .rays.a { animation: none; }
+}
